@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file log_not_noexcept.cpp
  * @brief Must NOT compile: an optional Log hook that is declared but not `noexcept` would be

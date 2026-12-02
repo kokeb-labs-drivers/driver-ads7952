@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-ads7952 authors
+
 """Shared helpers for the ADS7952 figures: read constants and function bodies from the repository.
 
 Every helper raises when the code no longer looks the way a figure expects, so a figure fails to build instead of

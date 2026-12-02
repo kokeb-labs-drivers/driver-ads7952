@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file esp32_ads7952_port.hpp
  * @brief ESP-IDF port for the ADS7952 driver: spi_master for the bus (CS parked high first),

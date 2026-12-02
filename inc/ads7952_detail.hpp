@@ -86,14 +86,28 @@ template <Enumeration E>
  * @brief Not `constexpr`: a literal operator below calls it for a value its type cannot hold, so
  * that literal is not a constant expression and fails to compile. Never called at run time.
  */
+#if defined(__clang__) && (__clang_major__ < 14)
+// Clang 13, the declared compiler floor, does not evaluate a call of a consteval function that is
+// an argument in a template member, and then fails to link. On that compiler the literal operators
+// are constexpr: a value that does not fit is still a compile error wherever the literal is a
+// constant expression, and traps where it is not.
+inline void LiteralOutOfRange() noexcept {
+  __builtin_trap();
+}
+/// The keyword of the literal operators below: `constexpr` here.
+#define ADS7952_LITERAL_EVAL constexpr
+#else
 inline void LiteralOutOfRange() noexcept {}
+/// The keyword of the literal operators below: `consteval` here.
+#define ADS7952_LITERAL_EVAL consteval
+#endif
 
 /**
  * @brief A `uint8_t` integer constant, `3_u8`: an argument of exactly the parameter's type, with no
  * implicit conversion of an `int` literal (MISRA C++:2023 Rule 7.0.6). A value above 0xFF does not
  * compile.
  */
-consteval uint8_t operator""_u8(unsigned long long value) noexcept {
+ADS7952_LITERAL_EVAL uint8_t operator""_u8(unsigned long long value) noexcept {
   if (value > 0xFFU) {
     LiteralOutOfRange();
   }
@@ -101,7 +115,7 @@ consteval uint8_t operator""_u8(unsigned long long value) noexcept {
 }
 
 /// A `uint16_t` integer constant, `0x0FFF_u16`; a value above 0xFFFF does not compile (Rule 7.0.6).
-consteval uint16_t operator""_u16(unsigned long long value) noexcept {
+ADS7952_LITERAL_EVAL uint16_t operator""_u16(unsigned long long value) noexcept {
   if (value > 0xFFFFU) {
     LiteralOutOfRange();
   }
@@ -112,12 +126,13 @@ consteval uint16_t operator""_u16(unsigned long long value) noexcept {
  * @brief A `uint32_t` integer constant, `1000_u32`: on targets where `uint32_t` is `unsigned long`
  * a `U` literal is still another type (Rule 7.0.6). A value above 0xFFFF'FFFF does not compile.
  */
-consteval uint32_t operator""_u32(unsigned long long value) noexcept {
+ADS7952_LITERAL_EVAL uint32_t operator""_u32(unsigned long long value) noexcept {
   if (value > 0xFFFF'FFFFU) {
     LiteralOutOfRange();
   }
   return static_cast<uint32_t>(value);
 }
+#undef ADS7952_LITERAL_EVAL
 
 static_assert(0xFF_u8 == 0xFFU && 0xFFFF_u16 == 0xFFFFU && 0xFFFF'FFFF_u32 == 0xFFFF'FFFFU);
 

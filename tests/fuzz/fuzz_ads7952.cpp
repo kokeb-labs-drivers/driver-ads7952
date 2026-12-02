@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file fuzz_ads7952.cpp
  * @brief Fuzz target: the driver over a chip model and a bus that the fuzzer controls.

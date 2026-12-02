@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file mock_ads7952.hpp
  * @brief A protocol model of the ADS7950, ADS7951, ADS7952 and ADS7953 for the host tests, plus the

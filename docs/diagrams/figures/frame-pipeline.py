@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-ads7952 authors
+
 """The frame pipeline: a channel chosen in frame N comes back in frame N + 2, in Manual mode and in Auto-1.
 
 Reads: Each column is one 16-bit frame, CS low for 16 SCLK cycles, left to right in time. In each panel the top row

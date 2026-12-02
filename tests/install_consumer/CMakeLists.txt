@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-ads7952 authors
 # A project outside the source tree that uses only the installed package:
 # find_package(ads7952) and ads7952::ads7952. Run by tests/check_install.cmake.
 cmake_minimum_required(VERSION 3.16)

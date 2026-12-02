@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file test_bus_faults.cpp
  * @brief Every public operation reports a failed transfer as Error::Bus, whichever one fails, and
