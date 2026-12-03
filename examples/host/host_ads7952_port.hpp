@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file host_ads7952_port.hpp
  * @brief The host port: the driver's bus hooks over a simulated ADS7952, so the example runs on any

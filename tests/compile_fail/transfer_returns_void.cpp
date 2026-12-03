@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file transfer_returns_void.cpp
  * @brief Must NOT compile: a `Transfer()` hook that cannot report a failed transfer is rejected.

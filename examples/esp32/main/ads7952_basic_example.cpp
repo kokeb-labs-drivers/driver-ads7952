@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file ads7952_basic_example.cpp
  * @brief Start the ADS7952 from the menuconfig values, then log one Auto-1 scan twice a second.

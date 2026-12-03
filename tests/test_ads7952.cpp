@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file test_ads7952.cpp
  * @brief Driver behaviour over the chip model: lifecycle, configuration, conversions, the frame

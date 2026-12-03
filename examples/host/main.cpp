@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file main.cpp
  * @brief The ADS7952 driver on your PC: start a simulated chip, read one channel and scan the

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-ads7952 authors
 /**
  * @file test_reset.cpp
  * @brief A reset the chip does on its own (a brown-out) in the middle of a session: what the model
