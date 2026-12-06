@@ -128,7 +128,7 @@ TEST_CASE("A failed start is retried from the beginning") {
   CHECK_EQ(port.state.transfers, 0);
   port.state.bus_up_ok = true;
   port.state.chip.miso = ads7952_test::Miso::StuckLow;
-  CHECK_EQ(adc.EnsureInitialized().error, Error::DeviceIdMismatch);
+  CHECK_EQ(adc.EnsureInitialized().error, Error::NoDevice);
   CHECK(!adc.IsInitialized());
   port.state.chip.miso = ads7952_test::Miso::Chip;
   const int before = port.state.transfers;
@@ -161,7 +161,7 @@ TEST_CASE("The identity check rejects a dead or broken bus") {
     return adc.EnsureInitialized().error;
   };
   CHECK_EQ(run([](Model& m) { m.miso = Miso::FloatHigh; }), Error::NoDevice);
-  CHECK_EQ(run([](Model& m) { m.miso = Miso::StuckLow; }), Error::DeviceIdMismatch);
+  CHECK_EQ(run([](Model& m) { m.miso = Miso::StuckLow; }), Error::NoDevice);
   CHECK_EQ(run([](Model& m) { m.miso = Miso::Pattern; }), Error::DeviceIdMismatch);
   CHECK_EQ(run([](Model& m) {
              m.miso = Miso::Pattern;
@@ -205,7 +205,7 @@ TEST_CASE("The identity check uses addresses that differ in every bit of each va
     dead.state.chip.variant = ads7952_test::ModelPart(v);
     dead.state.chip.miso = ads7952_test::Miso::StuckLow;
     Adc adc2(dead, c);
-    CHECK_EQ(adc2.EnsureInitialized().error, Error::DeviceIdMismatch);
+    CHECK_EQ(adc2.EnsureInitialized().error, Error::NoDevice);
   }
 }
 

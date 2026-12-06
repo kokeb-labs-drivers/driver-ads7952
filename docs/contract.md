@@ -71,7 +71,7 @@ The two addresses differ in every bit the part uses, so none of these can pass:
 | Fault | What the driver sees | Error |
 | --- | --- | --- |
 | No chip, MISO pulled high | Every reply 0xFFFF | `NoDevice` |
-| MISO stuck low or floating low | Every reply 0x0000: address 0 | `DeviceIdMismatch` |
+| MISO stuck low or floating low | Every reply 0x0000: address 0 | `NoDevice` |
 | MISO carrying a fixed word (for example 0x0E83) | One address twice | `DeviceIdMismatch` |
 | SDI not reaching the chip (sections 8.4.1, 8.4.7) | The chip stays on channel 0: address 0 | `DeviceIdMismatch` |
 | SDI not reaching a chip left scanning an Auto sequence | Addresses that never repeat: a, b alone would pass if the sequence were {a, b} (fuzzer) | `DeviceIdMismatch` |
@@ -146,7 +146,7 @@ them, plus six chip-specific values.
 | `Busy` | 7 | Never returned: the chip takes a frame at any time |
 | `DeviceFault` | 8 | Never returned: the chip reports no faults |
 | `Unsupported` | 9 | A GPIO setting the VQFN package lacks, or `SetRange()` while GPIO2 is the range input |
-| `NoDevice` | 16 | At start-up, every identity reply was 0xFFFF |
+| `NoDevice` | 16 | At start-up, every identity reply was 0xFFFF, or every one was 0x0000 |
 | `ChannelMismatch` | 17 | A Manual reply carried another address than the channel read |
 | `SequenceMismatch` | 18 | An Auto-1 or Auto-2 pass was not one turn of the programmed sequence |
 | `WriteMismatch` | 19 | `Verify::ReadBack` found the GPIO levels or the scanned sequence different from what was written |

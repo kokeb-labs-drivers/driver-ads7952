@@ -182,8 +182,8 @@ what it cannot know:
 
 | Signal | Meaning | What to do |
 | --- | --- | --- |
-| `Error::NoDevice` | At start-up every reply was 0xFFFF: nothing drives MISO | Board plugged and powered? CS and SDO wiring |
-| `Error::DeviceIdMismatch` | At start-up the replies did not follow the selects | Address 0 every time: SDI not reaching the chip, or MISO stuck low. Run `TraceFrames()` |
+| `Error::NoDevice` | At start-up every reply was 0xFFFF, or every one 0x0000: nothing drives MISO, or it is held low | Board plugged and powered? CS and SDO wiring |
+| `Error::DeviceIdMismatch` | At start-up the replies did not follow the selects | Address 0 every time with codes that are not all zero: SDI not reaching the chip. Run `TraceFrames()` |
 | `Error::DeviceReset` | A reply came from channel 0 out of turn, or the monitor reads Range 1: the chip was reset | The driver is uninitialised; `EnsureInitialized()` programs the chip again. Check +VA under load |
 | `Error::ChannelMismatch` | A reply carried another channel's address | A lost frame: the driver is uninitialised; `EnsureInitialized()` |
 | `Error::SequenceMismatch` | An Auto pass was not one turn of the sequence | The chip left the mode or lost its mask: `EnsureInitialized()` |

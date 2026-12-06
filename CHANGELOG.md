@@ -13,6 +13,9 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- A MISO line held low is `NoDevice`, like one that floats high: when every identity reply at start-up is 0x0000 (or
+  every one is 0xFFFF), `EnsureInitialized()` returns `NoDevice` instead of `DeviceIdMismatch`. Any other wrong
+  reply stays `DeviceIdMismatch` (status 5).
 - The repository moved to kokeb-labs-drivers; URLs follow.
 - The Hardware page draws the chip from the new `docs/hardware.yml`: the TSSOP-38 pinout with each pin's port hook,
   the functional block diagram of section 8.2, the typical application of Figure 60 with its reference, supply and

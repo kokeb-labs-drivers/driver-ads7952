@@ -34,10 +34,8 @@ public:
 int main() {
   NullPort port;
   ads7952::ADS7952<NullPort> sensor(port);
-  // CHIP_ID reads 0, so EnsureInitialized() must fail with DeviceIdMismatch: proof the template
+  // Every reply reads 0, so EnsureInitialized() must fail with NoDevice: proof the template
   // compiled and ran.
   const auto r = sensor.EnsureInitialized();
-  return (r.error == ads7952::Error::DeviceIdMismatch && ads7952::GetDriverVersion()[0] != '\0')
-             ? 0
-             : 1;
+  return (r.error == ads7952::Error::NoDevice && ads7952::GetDriverVersion()[0] != '\0') ? 0 : 1;
 }
