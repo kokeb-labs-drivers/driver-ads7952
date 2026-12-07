@@ -1189,7 +1189,7 @@ later and the chip keeps converting the selected channel, Figure 51).</p>
 <tr>
 <td>MISO stuck low or floating low</td>
 <td>Every reply 0x0000: address 0</td>
-<td><code>DeviceIdMismatch</code></td>
+<td><code>NoDevice</code></td>
 </tr>
 <tr>
 <td>MISO carrying a fixed word (for example 0x0E83)</td>
@@ -1393,7 +1393,7 @@ them, plus six chip-specific values.</p>
 <tr>
 <td><code>NoDevice</code></td>
 <td>16</td>
-<td>At start-up, every identity reply was 0xFFFF</td>
+<td>At start-up, every identity reply was 0xFFFF, or every one was 0x0000</td>
 </tr>
 <tr>
 <td><code>ChannelMismatch</code></td>

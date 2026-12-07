@@ -1165,6 +1165,9 @@ affected API.</p>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>A MISO line held low is <code>NoDevice</code>, like one that floats high: when every identity reply at start-up is 0x0000 (or
+  every one is 0xFFFF), <code>EnsureInitialized()</code> returns <code>NoDevice</code> instead of <code>DeviceIdMismatch</code>. Any other wrong
+  reply stays <code>DeviceIdMismatch</code> (status 5).</li>
 <li>The repository moved to kokeb-labs-drivers; URLs follow.</li>
 <li>The Hardware page draws the chip from the new <code>docs/hardware.yml</code>: the TSSOP-38 pinout with each pin's port hook,
   the functional block diagram of section 8.2, the typical application of Figure 60 with its reference, supply and

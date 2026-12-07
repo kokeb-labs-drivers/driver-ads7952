@@ -1239,8 +1239,9 @@ log it with the error. <code>TraceFrames()</code> shows the raw replies of a man
    each with its own CS pulse.</li>
 </ol>
 <h2 id="ensureinitialized-returns-nodevice">EnsureInitialized returns NoDevice<a class="headerlink" href="#ensureinitialized-returns-nodevice" title="Permanent link">&para;</a></h2>
-<p>Every identity reply read 0xFFFF: nothing drives MISO. The board is unplugged or unpowered, CS does not reach the
-chip, or SDO is open with a pull-up. Check +VA and +VBD, CS and SDO continuity.</p>
+<p>Every identity reply read 0xFFFF, or every one read 0x0000: nothing drives MISO. The board is unplugged or
+unpowered, CS does not reach the chip, SDO is open with a pull-up (0xFFFF), or SDO is shorted or pulled low
+(0x0000). Check +VA and +VBD, CS and SDO continuity, and what else drives MISO.</p>
 <h2 id="ensureinitialized-returns-deviceidmismatch">EnsureInitialized returns DeviceIdMismatch<a class="headerlink" href="#ensureinitialized-returns-deviceidmismatch" title="Permanent link">&para;</a></h2>
 <p>The replies did not carry the channel addresses the driver selected. Look at <code>GetLastReply()</code>, or run the identity
 by hand with <code>TraceFrames()</code> after a temporary start:</p>
@@ -1253,11 +1254,6 @@ by hand with <code>TraceFrames()</code> after a temporary start:</p>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>0x0000 every time</td>
-<td>MISO stuck or floating low</td>
-<td>Check SDO continuity and what else drives MISO</td>
-</tr>
 <tr>
 <td>Address 0 every time, codes that vary</td>
 <td>The chip never receives SDI: it stays in Manual mode on channel 0, its reset state, and all-zero SDI words continue it (sections 8.4.1, 8.4.7)</td>
@@ -1294,7 +1290,7 @@ programs the chip again and checks it. If it recurs, check +VA and its decouplin
 <p>A reply from channel 0 has two other causes that look the same, so the restart also checks the bus:</p>
 <ul>
 <li><strong>MISO stuck low</strong> after the start: every reply reads 0x0000, channel 0. <code>EnsureInitialized()</code> then returns
-  <code>DeviceIdMismatch</code>; check the MISO line and the chip's supply.</li>
+  <code>NoDevice</code>; check the MISO line and the chip's supply.</li>
 <li><strong>A lost select from channel 0</strong>: the chip stays on channel 0 when a select of another channel does not reach it
   (noise on SDI or CS). It is rare; <code>EnsureInitialized()</code> succeeds and the driver goes on.</li>
 </ul>

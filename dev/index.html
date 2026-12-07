@@ -1030,7 +1030,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The ADS7952 in the middle, drawn as its TSSOP-38 package. On the left the MCU that runs the driver, joined to it by SPI. To the right, what the chip drives, in the order the power flows. Below it, what the chip reads back. The tiles at the bottom are the headline numbers, each with the datasheet section and page it comes from.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
@@ -1041,7 +1041,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Each card is one function of the ADS7952: an icon, its name and what it does for the application. The filled pill says how this driver covers it (legend below); the outlined pills are the chip registers behind it. The coverage table in the README gives the driver calls and the datasheet section of each card.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <h2 id="where-it-is-used">Where it is used<a class="headerlink" href="#where-it-is-used" title="Permanent link">&para;</a></h2>
 <!-- generated: chip-uses -->
@@ -1066,7 +1066,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The ADS7952's function blocks inside its outline. Arrows between blocks carry signals or data in the direction they point (both ways where they have two heads). The package pins stand on the left and right edges with their numbers, each wired to the block it reaches.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <h2 id="pins-and-wiring">Pins and wiring<a class="headerlink" href="#pins-and-wiring" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
@@ -1077,7 +1077,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The ADS7952 seen from the top, in its TSSOP-38 package. Pin 1 is marked by the dot; the numbers run counter-clockwise from it. Each pad is coloured by the pin's electrical type (legend below). Next to it is the pin's name and, in mono, the hook of the driver's port that drives or reads it; a pin without a hook is not used by the driver.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <figure class="kb-figure">
 <img src="diagrams/chip-wiring-typical.svg#only-light" alt="Wiring of the ADS7952 for the Typical application: MCU SPI SCK to SCLK (Transfer()); MCU SPI MOSI to SDI (Transfer()); MCU SPI MISO to SDO (Transfer()); MCU GPIO / CS to CS (Transfer()); REFP to REF5025 OUT. Supplies, grounds and the support parts are listed under the drawing." width="1200" height="852" loading="lazy"><img src="diagrams/chip-wiring-typical.dark.svg#only-dark" alt="Wiring of the ADS7952 for the Typical application: MCU SPI SCK to SCLK (Transfer()); MCU SPI MOSI to SDI (Transfer()); MCU SPI MISO to SDO (Transfer()); MCU GPIO / CS to CS (Transfer()); REFP to REF5025 OUT. Supplies, grounds and the support parts are listed under the drawing." width="1200" height="852" loading="lazy">
@@ -1087,7 +1087,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The MCU on the left, the ADS7952 in the middle, the blocks it drives on the right. Each wire to the chip is coloured by the chip pin's electrical type and carries the net name and the chip pin number above it and, under it, the driver hooks that use it (and any part on the net). The boxes underneath list the supplies, the support parts and the pins this circuit leaves unconnected.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <figure class="kb-figure">
 <img src="diagrams/chip-frame-spi.svg#only-light" alt="SPI frame of the ADS7952, 16 bits, most significant bit first. Manual: mode (bits 15 to 12), program (bit 11), channel (bits 10 to 7), range (bit 6), power down (bit 5), GPIO read (bit 4), GPIO data (bits 3 to 0); Reply: channel address (bits 15 to 12), 12-bit result (bits 11 to 0). Below, the SPI mode 0 waveform of one transfer in the same bit grid." width="1200" height="664" loading="lazy"><img src="diagrams/chip-frame-spi.dark.svg#only-dark" alt="SPI frame of the ADS7952, 16 bits, most significant bit first. Manual: mode (bits 15 to 12), program (bit 11), channel (bits 10 to 7), range (bit 6), power down (bit 5), GPIO read (bit 4), GPIO data (bits 3 to 0); Reply: channel address (bits 15 to 12), 12-bit result (bits 11 to 0). Below, the SPI mode 0 waveform of one transfer in the same bit grid." width="1200" height="664" loading="lazy">
@@ -1097,7 +1097,7 @@ SPI frame at up to 1 MSPS, in a manual order or in one of two automatic sequence
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>One SPI frame of the ADS7952, 16 bits in a row from the most significant (left, sent first) to the least significant (right). Each row is one kind of frame; each coloured box a field, with its first and last bit number under it. The waveform below draws the select, the clock and the data lines over the same bits.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/b032ba813ea1a8bcab39a65f1a800a4f74c90660/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/1f6b4e39d82bc93a5e69fe7a3b35e21d428f5b75/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <div class="kb-chip">
 <div class="kb-chip__head">

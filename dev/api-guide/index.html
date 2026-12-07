@@ -1498,13 +1498,13 @@ what it cannot know:</p>
 <tbody>
 <tr>
 <td><code>Error::NoDevice</code></td>
-<td>At start-up every reply was 0xFFFF: nothing drives MISO</td>
+<td>At start-up every reply was 0xFFFF, or every one 0x0000: nothing drives MISO, or it is held low</td>
 <td>Board plugged and powered? CS and SDO wiring</td>
 </tr>
 <tr>
 <td><code>Error::DeviceIdMismatch</code></td>
 <td>At start-up the replies did not follow the selects</td>
-<td>Address 0 every time: SDI not reaching the chip, or MISO stuck low. Run <code>TraceFrames()</code></td>
+<td>Address 0 every time with codes that are not all zero: SDI not reaching the chip. Run <code>TraceFrames()</code></td>
 </tr>
 <tr>
 <td><code>Error::DeviceReset</code></td>
