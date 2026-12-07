@@ -43,16 +43,18 @@ enum class [[nodiscard]] Error : uint8_t {
   Bus = 3,              ///< The port's `Transfer()` (or `EnsureInitialized()`) returned `false`.
   Timeout = 4,          ///< Not returned by this driver: no call waits for the chip.
   DeviceIdMismatch = 5, ///< At start-up, the replies do not carry the channel addresses the chip
-                        ///< must send back (MISO stuck low or carrying a pattern, SDI not reaching
-                        ///< the chip, another part on the chip select).
+                        ///< must send back (MISO carrying a pattern, SDI not reaching the chip,
+                        ///< another part on the chip select). Not for replies that are all 0xFFFF
+                        ///< or all 0x0000: that is `NoDevice`.
   Crc = 6,              ///< Not returned by this driver (the chip sends no CRC).
   Busy = 7,             ///< Not returned by this driver (the chip is never busy to a frame).
   DeviceFault = 8,      ///< Not returned by this driver (the chip reports no faults).
   Unsupported = 9,      ///< A setting the configured part or package lacks (GPIO1 to GPIO3 on the
                         ///< VQFN package), or `SetRange()` while GPIO2 is the range input.
   // Chip-specific values start at 16; each one is returned by some call (tests/test_errors.cpp).
-  NoDevice = 16,         ///< At start-up, every reply was 0xFFFF: nothing drives MISO (no chip on
-                         ///< the chip select, MISO pulled or floating high).
+  NoDevice = 16,         ///< At start-up, every identity reply was 0xFFFF or every one was 0x0000:
+                         ///< nothing drives MISO (no chip on the chip select, MISO pulled or
+                         ///< floating high, or held low).
   ChannelMismatch = 17,  ///< A reply that must carry a channel's result carries another address:
                          ///< a frame was lost, the chip was reset, or the bus is broken. The
                          ///< result was not returned.

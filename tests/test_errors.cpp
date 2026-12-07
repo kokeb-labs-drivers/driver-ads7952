@@ -28,6 +28,14 @@ TEST_CASE("NoDevice: EnsureInitialized with MISO floating high") {
   CHECK_EQ(adc.EnsureInitialized().error, Error::NoDevice);
 }
 
+TEST_CASE("NoDevice: EnsureInitialized with MISO stuck low") {
+  MinimalPort port;
+  port.state.chip.miso = Miso::StuckLow;
+  Adc adc(port);
+  CHECK_EQ(adc.EnsureInitialized().error, Error::NoDevice);
+  CHECK_EQ(adc.GetLastReply(), 0x0000U);
+}
+
 TEST_CASE("DeviceIdMismatch: EnsureInitialized with one identity reply wrong") {
   MinimalPort port;
   port.state.replace_transfer = 12; // the reply that must carry channel 5

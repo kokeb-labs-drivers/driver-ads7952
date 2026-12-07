@@ -63,7 +63,7 @@ Result<void> ADS7952<Port>::initialize() noexcept {
   }
   if (auto r = checkIdentity(); !r) {
     return fail<void>(r.error, (r.error == Error::NoDevice)
-                                   ? "ads7952: every reply is 0xFFFF: nothing drives MISO"
+                                   ? "ads7952: every reply is 0xFFFF or 0x0000: nothing drives MISO"
                                    : "ads7952: the replies do not follow the channel selects");
   }
   if (config_.monitor.channel != kNoMonitor) {
@@ -150,10 +150,14 @@ Result<void> ADS7952<Port>::checkIdentity() noexcept {
     replies[i] = r.value;
   }
   bool all_high = true;
+  bool all_low = true;
   for (const uint16_t reply : replies) {
     all_high = all_high && (reply == 0xFFFFU);
+    all_low = all_low && (reply == 0x0000U);
   }
-  if (all_high) {
+  // Nothing drives MISO, or it is held low: no chip answered. One fixed word of any other value
+  // is a part that answers wrongly (or another part), and stays DeviceIdMismatch.
+  if (all_high || all_low) {
     return Result<void>::Failure(Error::NoDevice);
   }
   if ((reg::ReplyAddress(replies[2]) != ids.first) ||

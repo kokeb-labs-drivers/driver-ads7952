@@ -17,15 +17,17 @@ What this driver has and has not been shown to do, so you can decide whether it 
 Each choice below closes a failure that a real bus or board can produce. It cites the datasheet section it rests
 on; the model has the fault, and a test pins the behaviour.
 
-- **The identity check needs SDI to reach the chip.** After power-up or a reset the chip runs Manual mode on
-  channel 0 (sections 8.4.1 and 8.4.3), and a frame whose DI15:12 are 0000 keeps the current mode and channel
-  (section 8.4.7, Table 7). A chip that never receives SDI reads all zeros and so answers channel 0 frame after
-  frame, with codes that look like data; a MISO stuck low reads as channel 0 too, and a MISO carrying a fixed
-  pattern returns one address. The identity check selects two channels whose addresses differ in every bit and
-  demands the first twice and then the second (a, a, b) ([Contract](contract.md#the-identity-check)). A chip left
-  scanning an Auto-1 sequence of exactly those two channels answers a, b in turn but never repeats an address, so
-  it fails as well. The model has the faults (`deaf_sdi`, `Miso::StuckLow`, `Miso::Pattern` with 0x0E83,
-  `Miso::FloatHigh`, `Miso::EchoMosi`); the tests and the fuzzer cover them.
+- **The identity check needs SDI to reach the chip.** After power-up or a reset the chip runs Manual mode on channel 0
+  (sections 8.4.1 and 8.4.3), and a frame whose DI15:12 are 0000 keeps the current mode and channel (section 8.4.7,
+  Table 7). A chip that never receives SDI answers channel 0 frame after frame, with codes that look like data; a MISO
+  stuck low reads as channel 0 at code 0 (every reply 0x0000, reported as `NoDevice`), and a MISO carrying a fixed
+  pattern returns one address. The identity check selects two channels whose addresses differ in every bit and demands
+  the first twice and then the second (a, a, b) ([Contract](contract.md#the-identity-check)). A chip left scanning an
+  Auto-1 sequence of exactly those two channels answers a, b in turn but never repeats an address, so it fails as
+  well. The model has the faults (`deaf_sdi`, `Miso::StuckLow`, `Miso::Pattern` with 0x0E83, `Miso::FloatHigh`,
+  `Miso::EchoMosi`); the tests and the fuzzer cover them.
+  Known ambiguity: every reply 0x0000 is also what a real chip gives when SDI does not reach it and channel 0 sits at
+  0 V, so that case reports `NoDevice` rather than `DeviceIdMismatch`; check SDI as well as MISO.
 - **A result belongs to the channel in its reply, two frames after the select.** The datasheet puts a channel's
   result in frame N + 2 (section 8.4.4, Figure 51), not N + 1. The driver tracks the pipeline and checks the address
   of every result it returns (`ChannelMismatch`, `SequenceMismatch`), and of the replies a new select or an Auto
@@ -116,7 +118,7 @@ and the rest is stated here:
 | --- | --- | --- |
 | Clear-on-read flags in a latch (KB-CPP-119) | No clear-on-read or write-1-to-clear flag: a reply is an address (or the GPIO levels) and a code; the alarm outputs are pins, set on the 12th SCLK falling edge of a frame and cleared on the 10th of the next (section 8.1) | No latch. `GetLastReply()` keeps the last raw reply |
 | Wait for the chip's ready indication (KB-CPP-124) | No ready, busy or ID bit; only the power-up time after a reset or wake-up (section 7.6) | Waits the power-up time, discards the invalid first conversion, and treats the identity check, which the chip must answer frame by frame, as the proof that it is up |
-| A stuck line's reply is never data (KB-CPP-116) | 0x0000 is also channel 0 converting 0 V, and 0xFFFF channel 15 converting full scale (ADS7953) | At start-up both fail the identity check (`DeviceIdMismatch`, `NoDevice`). After start-up a MISO stuck low reads as channel 0 at code 0: a scan of two or more channels catches it (the addresses must step), a single read of channel 0 cannot. When code 0 on channel 0 matters, confirm it: `CheckScale()` on a monitor channel other than 0 fails on a MISO stuck low (its reply address is wrong) |
+| A stuck line's reply is never data (KB-CPP-116) | 0x0000 is also channel 0 converting 0 V, and 0xFFFF channel 15 converting full scale (ADS7953) | At start-up both fail the identity check (`NoDevice` for all ones or all zeros). After start-up a MISO stuck low reads as channel 0 at code 0: a scan of two or more channels catches it (the addresses must step), a single read of channel 0 cannot. When code 0 on channel 0 matters, confirm it: `CheckScale()` on a monitor channel other than 0 fails on a MISO stuck low (its reply address is wrong) |
 | Register read-back (KB-CPP-122, KB-ARCH-041) | No register can be read back except the GPIO levels; the range is not reported (section 8.4.2) | Registers are written whole from the driver's copy; `Verify::ReadBack` reads the GPIO levels or scans the new sequence, and the scale monitor witnesses the range |
 
 ## What the model cannot show
@@ -136,8 +138,8 @@ Run these on your board, with the driver behind the code that owns it, and recor
 
 1. Board plugged: `EnsureInitialized()` returns `Ok` in 13 frames (logic analyser on CS: 13 CS pulses), 16 with
    a scale monitor declared (`Config::monitor`).
-2. Board unplugged: `NoDevice` (last reply 0xFFFF) or `DeviceIdMismatch`, never `Ok`. SDI disconnected:
-   `DeviceIdMismatch`.
+2. Board unplugged: `NoDevice` (last reply 0xFFFF, or 0x0000 with MISO held low) or `DeviceIdMismatch`, never
+   `Ok`. SDI disconnected: `DeviceIdMismatch`.
 3. `TraceFrames(ch, words)` with six words, on a channel `ch` with a known input: the address nibble of `words[2]`
    onwards is `ch` and the code matches the input; `ReadChannel(ch)` returns the same code.
 4. `SetAuto1Channels(mask, Verify::ReadBack)` with your k-channel list, then 1,000 `ReadAuto1()` passes: each `Ok`,

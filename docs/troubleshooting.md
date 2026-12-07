@@ -25,8 +25,9 @@ The port reported a failure: either `EnsureInitialized()` returned `false` or a 
 
 ## EnsureInitialized returns NoDevice
 
-Every identity reply read 0xFFFF: nothing drives MISO. The board is unplugged or unpowered, CS does not reach the
-chip, or SDO is open with a pull-up. Check +VA and +VBD, CS and SDO continuity.
+Every identity reply read 0xFFFF, or every one read 0x0000: nothing drives MISO. The board is unplugged or
+unpowered, CS does not reach the chip, SDO is open with a pull-up (0xFFFF), or SDO is shorted or pulled low
+(0x0000). Check +VA and +VBD, CS and SDO continuity, and what else drives MISO.
 
 ## EnsureInitialized returns DeviceIdMismatch
 
@@ -35,7 +36,6 @@ by hand with `TraceFrames()` after a temporary start:
 
 | Replies | Likely cause | Fix |
 | --- | --- | --- |
-| 0x0000 every time | MISO stuck or floating low | Check SDO continuity and what else drives MISO |
 | Address 0 every time, codes that vary | The chip never receives SDI: it stays in Manual mode on channel 0, its reset state, and all-zero SDI words continue it (sections 8.4.1, 8.4.7) | Check SDI (MOSI) continuity, the SPI mode and +VBD |
 | One fixed word (for example 0x0E83) | MISO carries a pattern, not the chip | Unpowered board, or another device on MISO |
 | 0xFFxx | MOSI echoed on MISO | SDI shorted to SDO |
@@ -53,7 +53,7 @@ programs the chip again and checks it. If it recurs, check +VA and its decouplin
 A reply from channel 0 has two other causes that look the same, so the restart also checks the bus:
 
 - **MISO stuck low** after the start: every reply reads 0x0000, channel 0. `EnsureInitialized()` then returns
-  `DeviceIdMismatch`; check the MISO line and the chip's supply.
+  `NoDevice`; check the MISO line and the chip's supply.
 - **A lost select from channel 0**: the chip stays on channel 0 when a select of another channel does not reach it
   (noise on SDI or CS). It is rare; `EnsureInitialized()` succeeds and the driver goes on.
 
