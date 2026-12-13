@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-ads7952 authors
+# Copyright (c) 2026 Kokeb Labs
 
 """The frame pipeline: a channel chosen in frame N comes back in frame N + 2, in Manual mode and in Auto-1.
 

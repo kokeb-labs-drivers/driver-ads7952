@@ -1,7 +1,7 @@
 /**
  * @file ads7952.ipp
  * @brief ADS7952 driver implementation, included by `ads7952.hpp`.
- * @copyright Copyright (c) 2026 The driver-ads7952 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Section, table and figure numbers refer to the ADS79xx datasheet, TI SLAS605C (July 2018).
  *

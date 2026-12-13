@@ -2,7 +2,7 @@
  * @file ads7952_registers.hpp
  * @brief ADS795x command and reply words: the bit fields of every frame (datasheet SLAS605C,
  * section 8.4 and 8.5, Tables 1 to 13).
- * @copyright Copyright (c) 2026 The driver-ads7952 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The chip has no addressable registers. Every frame is one 16-bit word on SDI, MSB first, with

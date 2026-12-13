@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-ads7952 authors
+# Copyright (c) 2026 Kokeb Labs
 
 """Shared helpers for the ADS7952 figures: read constants and function bodies from the repository.
 

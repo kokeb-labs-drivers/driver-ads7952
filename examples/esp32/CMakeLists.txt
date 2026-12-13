@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-ads7952 authors
+# Copyright (c) 2026 Kokeb Labs
 # =============================================================================
 # ADS7952 driver: ESP-IDF examples (ESP32-C6)
 # =============================================================================
