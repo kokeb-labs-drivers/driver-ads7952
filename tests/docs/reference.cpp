@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-ads7952 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file reference.cpp
  * @brief The "Reference, range and supplies" page's examples, compiled by the host build (never

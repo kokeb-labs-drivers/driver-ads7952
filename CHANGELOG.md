@@ -101,7 +101,7 @@ version bump (a minor bump before 1.0).
   `cpp20-profile` skill is the template's again.
 - The repository documents only this driver against its datasheet: each design choice cites the datasheet
   section it rests on (or states its reasoning and a bench step), with no dated history. The copyright holder is
-  `The driver-ads7952 authors` in `LICENSE`, every source header, `driver.yml` (`authors`) and the docs footer.
+  `Kokeb Labs` in `LICENSE`, every source header, `driver.yml` (`authors`) and the docs footer.
   `tools/check_standalone.py`, from the driver template, checks both in the repository checks.
 - The driver follows the current handbook rules and the C++20 profile, from the driver template:
   - Every header has an `#ifndef` include guard named after its file (KB-CPP-019); no `#pragma` is left.

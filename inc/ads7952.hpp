@@ -1,7 +1,7 @@
 /**
  * @file ads7952.hpp
  * @brief ADS7952 driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-ads7952 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `ads7952::ADS7952<Port>` drives one ADS7950, ADS7951, ADS7952 or ADS7953 12-bit SAR ADC through

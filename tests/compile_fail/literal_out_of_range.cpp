@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-ads7952 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file literal_out_of_range.cpp
  * @brief Must NOT compile: `0x100_u8` does not fit a `uint8_t`, so the literal operator calls the

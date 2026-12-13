@@ -2,7 +2,7 @@
  * @file ads7952_types.hpp
  * @brief Public types of the ADS7952 driver: errors, `Result<T>`, variants, ranges, GPIO and alarm
  * settings, the configuration and the result of a scan.
- * @copyright Copyright (c) 2026 The driver-ads7952 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency, so handlers, tests and tools can

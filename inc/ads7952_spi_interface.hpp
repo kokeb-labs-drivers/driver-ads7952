@@ -3,7 +3,7 @@
  * @file ads7952_spi_interface.hpp
  * @brief The SPI port of the ADS7952 driver: the CRTP base, the `SpiPort` concept and the 16-bit
  * frame.
- * @copyright Copyright (c) 2026 The driver-ads7952 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The driver never calls an SDK. It calls hooks on a class you derive from

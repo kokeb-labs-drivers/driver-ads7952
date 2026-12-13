@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-ads7952 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_model.cpp
  * @brief The chip model's frame format against the driver's, at compile time (handbook KB-TST-030).

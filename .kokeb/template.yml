@@ -12,7 +12,7 @@ description: "C++20 driver for the TI ADS7950, ADS7951, ADS7952 and ADS7953 12-b
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-ads7952"
-author: "The driver-ads7952 authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://www.ti.com/lit/ds/symlink/ads7952.pdf"
 platforms: [host, esp32]

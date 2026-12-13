@@ -15,7 +15,7 @@ site_name: ADS7952 Driver
 site_description: >-
   C++20 driver for the TI ADS7950, ADS7951, ADS7952 and ADS7953 12-bit SPI SAR ADCs.
 repo_url: https://github.com/kokeb-labs-drivers/driver-ads7952
-copyright: Copyright (c) 2026 The driver-ads7952 authors
+copyright: Copyright (c) 2026 Kokeb Labs
 docs_dir: ../docs
 # Repository knowledge pages, managed by the template: read in the repository, linked from the skills, not in the site.
 not_in_nav: |
