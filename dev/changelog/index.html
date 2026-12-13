@@ -1165,6 +1165,8 @@ affected API.</p>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>plan-driver skill: the driver stands on its own.</strong> The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.</li>
 <li>A MISO line held low is <code>NoDevice</code>, like one that floats high: when every identity reply at start-up is 0x0000 (or
   every one is 0xFFFF), <code>EnsureInitialized()</code> returns <code>NoDevice</code> instead of <code>DeviceIdMismatch</code>. Any other wrong
   reply stays <code>DeviceIdMismatch</code> (status 5).</li>
