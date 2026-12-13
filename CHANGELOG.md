@@ -13,6 +13,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - A MISO line held low is `NoDevice`, like one that floats high: when every identity reply at start-up is 0x0000 (or
   every one is 0xFFFF), `EnsureInitialized()` returns `NoDevice` instead of `DeviceIdMismatch`. Any other wrong
   reply stays `DeviceIdMismatch` (status 5).
