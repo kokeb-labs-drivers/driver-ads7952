@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../assets/kokeb/favicon.svg">
+      <link rel="icon" href="../assets/kokeb/favicon-2.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
@@ -77,13 +77,14 @@
 
     
   <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
+  <link rel="stylesheet" href="../assets/kokeb/brand-2.css">
 
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/inter-latin-wght-normal.woff2">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts.css">
-  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts.css"></noscript>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
+  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -95,8 +96,7 @@
   
   
   
-  <meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b2140" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Architecture - ADS7952 Driver">
@@ -153,9 +153,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="ADS7952 Driver" class="md-header__button md-logo" aria-label="ADS7952 Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -383,9 +381,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="ADS7952 Driver" class="md-nav__button md-logo" aria-label="ADS7952 Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     ADS7952 Driver
@@ -1023,7 +1019,7 @@
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom, each arrow is a call. Your application calls one object, whose public calls are listed from the umbrella header in inc/. The core turns each call into register reads and writes and hands them to the port contract (the CRTP base in inc/*_interface.hpp), which forwards them, at compile time, to the hooks of the port class you write; your port moves the bytes on the bus. The notes on the right say which layers stay the same on every MCU and which one you write. A library without a port contract has only the first two layers.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a> <code>SpiInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a> <code>SpiInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
 </details>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <table>
@@ -1037,17 +1033,17 @@
 <tbody>
 <tr>
 <td>Core</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a></td>
 <td>Lifecycle, reset and identity check, the frame pipeline (mode, selected channel, replies in flight), address checks, program sequences and their repair, errors</td>
 </tr>
 <tr>
 <td>Types and frame format</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_types.hpp"><code>inc/ads7952_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_types.hpp"><code>inc/ads7952_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a></td>
 <td><code>Error</code>, <code>Result&lt;T&gt;</code>, <code>Variant</code>, <code>Package</code>, <code>Range</code>, <code>Verify</code>, <code>GpioConfig</code>, <code>AlarmThreshold</code>, <code>Bank</code>, <code>Config</code>; the command words and the reply fields</td>
 </tr>
 <tr>
 <td>Port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a></td>
 <td>The CRTP base, the <code>SpiPort</code> concept, <code>detail::FrameBus</code> (one 16-bit frame per transfer, MSB first)</td>
 </tr>
 <tr>
@@ -1057,7 +1053,7 @@
 </tr>
 <tr>
 <td>Kconfig layer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_kconfig.hpp"><code>inc/ads7952_kconfig.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_kconfig.hpp"><code>inc/ads7952_kconfig.hpp</code></a></td>
 <td>Optional: a <code>Config</code> from ESP-IDF menuconfig</td>
 </tr>
 </tbody>
@@ -1071,7 +1067,7 @@
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Each column is one 16-bit frame, CS low for 16 SCLK cycles, left to right in time. In each panel the top row is the word the driver sends on SDI, the middle row the channel the multiplexer acquires during that frame, and the bottom row the reply on SDO: the conversion of the channel acquired in the frame before, sampled at this frame's CS falling edge, tagged with its address in DO15:12. In Manual mode (top) ReadChannel(4) selects channel 4 with a Manual word, sends a "continue" word and then the Manual word for channel 4 again (it carries the range once more), and keeps the third reply, whose address must be 4; the two replies before it still belong to the previous channel. In Auto-1 (bottom), entering the mode restarts the sequence at its first channel: with channels 2, 5 and 6 programmed, the first result arrives two frames after the Auto-1 word, and from then on every Auto-1 word without restart (DI11 = 1, the range again) returns the next channel of the sequence, so a pass costs one frame per channel. The timing is the datasheet's Figures 51 and 53; the frame counts come from ReadChannel(), readSelected(), scan() and collect() in src/ads7952.ipp.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>select()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>selectChecked()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>readSelected()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>scan()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a> <code>kContinue</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/docs/diagrams/figures/frame-pipeline.py"><code>docs/diagrams/figures/frame-pipeline.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>select()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>selectChecked()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>readSelected()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>scan()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a> <code>kContinue</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/docs/diagrams/figures/frame-pipeline.py"><code>docs/diagrams/figures/frame-pipeline.py</code></a>.</p>
 </details>
 <p>The chip answers each frame with the result of the channel the frame before last chose (Figures 51 and 53). The core
 keeps three facts so that each call sends the fewest frames and returns only results that belong to it: the mode the
@@ -1147,19 +1143,19 @@ reply's address is always checked against the channel it must carry.</p>
 <tbody>
 <tr>
 <td>The public API</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952.hpp"><code>inc/ads7952.hpp</code></a></td>
 </tr>
 <tr>
 <td>How a call is implemented</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a></td>
 </tr>
 <tr>
 <td>Command words and reply fields</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a></td>
 </tr>
 <tr>
 <td>The port contract and the frame</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1316,6 +1312,11 @@ reply's address is always checked against the channel it must carry.</p>
         }
         return (text ? text + ": table" : "Table") + ", scrolls sideways";
       }
+      function more(w) {
+        var rest = w.scrollWidth - w.clientWidth, left = Math.abs(w.scrollLeft);
+        w.classList.toggle("kb-more-left", rest > 1 && left > 1);
+        w.classList.toggle("kb-more-right", rest > 1 && left < rest - 1);
+      }
       function scrollable() {
         var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
         for (var i = 0; i < wraps.length; i++) {
@@ -1329,6 +1330,7 @@ reply's address is always checked against the channel it must carry.</p>
             w.removeAttribute("role");
             w.removeAttribute("aria-label");
           }
+          more(w);
         }
       }
       var timer = 0;
@@ -1336,6 +1338,10 @@ reply's address is always checked against the channel it must carry.</p>
       scrollable();
       window.addEventListener("resize", later);
       window.addEventListener("load", later);
+      document.addEventListener("scroll", function (e) {
+        var w = e.target;
+        if (w.classList && w.classList.contains("md-typeset__scrollwrap")) { more(w); }
+      }, {capture: true, passive: true});
       if (window.MutationObserver) {
         new MutationObserver(later).observe(document.body, {childList: true, subtree: true});
       }

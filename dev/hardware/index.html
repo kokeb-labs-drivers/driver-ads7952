@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../assets/kokeb/favicon.svg">
+      <link rel="icon" href="../assets/kokeb/favicon-2.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
@@ -77,13 +77,14 @@
 
     
   <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
+  <link rel="stylesheet" href="../assets/kokeb/brand-2.css">
 
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/inter-latin-wght-normal.woff2">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts.css">
-  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts.css"></noscript>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
+  <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -95,8 +96,7 @@
   
   
   
-  <meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1b2140" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kokeb Labs">
   <meta property="og:title" content="Hardware - ADS7952 Driver">
@@ -153,9 +153,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="ADS7952 Driver" class="md-header__button md-logo" aria-label="ADS7952 Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -383,9 +381,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="ADS7952 Driver" class="md-nav__button md-logo" aria-label="ADS7952 Driver" data-md-component="logo">
       
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false" class="kb-mark">
-    <g transform="translate(1.28 1.28) scale(0.12000)"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#F4B942"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#0E1726" stroke="#0E1726" stroke-width="24" stroke-linejoin="round"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#D9773B"/></g>
-  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="8 28 476 476" aria-hidden="true" focusable="false" class="kb-mark"><path d="M232,66 Q265.29,246.71 446,280 Q265.29,313.29 232,494 Q198.71,313.29 18,280 Q198.71,246.71 232,66 Z" fill="#E8B84A"/><path d="M386,38 Q399.69,112.31 474,126 Q399.69,139.69 386,214 Q372.31,139.69 298,126 Q372.31,112.31 386,38 Z" fill="#F0CB6E"/></svg>
 
     </a>
     ADS7952 Driver
@@ -1242,7 +1238,7 @@ pinout, the block diagram, the circuit and the two tables on this page are drawn
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The ADS7952 seen from the top, in its TSSOP-38 package. Pin 1 is marked by the dot; the numbers run counter-clockwise from it. Each pad is coloured by the pin's electrical type (legend below). Next to it is the pin's name and, in mono, the hook of the driver's port that drives or reads it; a pin without a hook is not used by the driver.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <!-- generated: chip-pins -->
 <p>TSSOP-38, 38 pins (6 Pin Configuration and Functions, <a href="https://www.ti.com/lit/ds/symlink/ads7952.pdf#page=5">p. 5</a>).</p>
@@ -1619,7 +1615,7 @@ requires.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The ADS7952's function blocks inside its outline. Arrows between blocks carry signals or data in the direction they point (both ways where they have two heads). The package pins stand on the left and right edges with their numbers, each wired to the block it reaches.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <h2 id="typical-application">Typical application<a class="headerlink" href="#typical-application" title="Permanent link">&para;</a></h2>
 <p>Figure 60 with what sections 9.1 and 10 add: MXO shorted to AINP, a 2.5 V reference on REFP with 10 µF to REFM, 1 µF
@@ -1633,7 +1629,7 @@ circuit; the NC pins go to ground, as section 6 requires.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>A schematic. The MCU is on the left, each of its pins level with the chip pin it connects to; above each wire is the hook of the driver's port that drives or reads it. Supply pins point up to their supply and decoupling, ground pins down. Pins on the right carry the loads and the pins tied to a supply or ground; a cross marks a pin left open. A dot is a junction; wires that cross without a dot are not connected.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_spi_interface.hpp"><code>inc/ads7952_spi_interface.hpp</code></a>.</p>
 </details>
 <!-- generated: chip-parts -->
 <table>
@@ -1748,7 +1744,7 @@ and AINP (section 9.2.2).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Each column is one 16-bit frame, CS low for 16 SCLK cycles, left to right in time. In each panel the top row is the word the driver sends on SDI, the middle row the channel the multiplexer acquires during that frame, and the bottom row the reply on SDO: the conversion of the channel acquired in the frame before, sampled at this frame's CS falling edge, tagged with its address in DO15:12. In Manual mode (top) ReadChannel(4) selects channel 4 with a Manual word, sends a "continue" word and then the Manual word for channel 4 again (it carries the range once more), and keeps the third reply, whose address must be 4; the two replies before it still belong to the previous channel. In Auto-1 (bottom), entering the mode restarts the sequence at its first channel: with channels 2, 5 and 6 programmed, the first result arrives two frames after the Auto-1 word, and from then on every Auto-1 word without restart (DI11 = 1, the range again) returns the next channel of the sequence, so a pass costs one frame per channel. The timing is the datasheet's Figures 51 and 53; the frame counts come from ReadChannel(), readSelected(), scan() and collect() in src/ads7952.ipp.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>select()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>selectChecked()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>readSelected()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>scan()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a> <code>kContinue</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/9d28a241ec003017a4e4017a66c7df99b584cefd/docs/diagrams/figures/frame-pipeline.py"><code>docs/diagrams/figures/frame-pipeline.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>select()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>selectChecked()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>readSelected()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/src/ads7952.ipp"><code>src/ads7952.ipp</code></a> <code>scan()</code>; <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/inc/ads7952_registers.hpp"><code>inc/ads7952_registers.hpp</code></a> <code>kContinue</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-ads7952/blob/93fd4c939f7bf95fe81f65557798a1dbecd551d9/docs/diagrams/figures/frame-pipeline.py"><code>docs/diagrams/figures/frame-pipeline.py</code></a>.</p>
 </details>
 <p>Each frame is one 16-bit word in and one out, MSB first. The word in (DI15:00) has its command in DI15:12:</p>
 <table>
@@ -2101,6 +2097,11 @@ of the driver is in the datasheet: <a href="../datasheet/">Datasheet map</a>.</p
         }
         return (text ? text + ": table" : "Table") + ", scrolls sideways";
       }
+      function more(w) {
+        var rest = w.scrollWidth - w.clientWidth, left = Math.abs(w.scrollLeft);
+        w.classList.toggle("kb-more-left", rest > 1 && left > 1);
+        w.classList.toggle("kb-more-right", rest > 1 && left < rest - 1);
+      }
       function scrollable() {
         var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
         for (var i = 0; i < wraps.length; i++) {
@@ -2114,6 +2115,7 @@ of the driver is in the datasheet: <a href="../datasheet/">Datasheet map</a>.</p
             w.removeAttribute("role");
             w.removeAttribute("aria-label");
           }
+          more(w);
         }
       }
       var timer = 0;
@@ -2121,6 +2123,10 @@ of the driver is in the datasheet: <a href="../datasheet/">Datasheet map</a>.</p
       scrollable();
       window.addEventListener("resize", later);
       window.addEventListener("load", later);
+      document.addEventListener("scroll", function (e) {
+        var w = e.target;
+        if (w.classList && w.classList.contains("md-typeset__scrollwrap")) { more(w); }
+      }, {capture: true, passive: true});
       if (window.MutationObserver) {
         new MutationObserver(later).observe(document.body, {childList: true, subtree: true});
       }
